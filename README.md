@@ -2,8 +2,8 @@
 
 The landing page for the Android app: the game itself, playable in the
 browser with eight of the forty songs, plus how-it-plays and music sections,
-an about section, the privacy policy Google Play requires, and a download
-call to action.
+an about section, the privacy policy Google Play requires, the terms and
+conditions, and a download call to action.
 
 Plain static files, no build step.
 
@@ -11,6 +11,7 @@ Plain static files, no build step.
 index.html     landing page: hero with the live game, how it plays, music, about, CTA
 privacy.html   privacy policy (link this URL in Play Console and AdMob)
 privacy/       index.html redirects /privacy/ to /privacy.html (noindex, not in the sitemap)
+terms/         terms and conditions: index.html is the version in effect (see below)
 404.html       not-found page (root-absolute links: GitHub Pages serves it at any path)
 style.css      one stylesheet for every page
 game.js        the game, a port of the Godot scenes to canvas
@@ -24,6 +25,7 @@ icon.png       512x512 app icon (structured data), copied from the game repo
 shots/         the Play screenshots as WebP (structured data and image sitemap)
 app-ads.txt    AdMob authorised-seller line; must be served at the domain root
 test/soak.js   headless soak test of game.js (see below)
+tools/terms.mjs  versions of the terms: list, new, check (see below)
 CNAME, robots.txt, sitemap.xml, .nojekyll   GitHub Pages and crawler files
 ```
 
@@ -84,13 +86,14 @@ the album.
 
 ## SEO
 
-Every indexable page (`index.html`, `privacy.html`) has a title that says
+Every indexable page (`index.html`, `privacy.html`, `terms/`) has a title that says
 what it is, a description, a canonical URL, and Open Graph and Twitter card
 tags. The home page also has JSON-LD (`WebSite`, `Organization` and a
 `VideoGame` + `MobileApplication` for the app); no ratings until there are
-real ones. `sitemap.xml` lists both pages, with the share image, screenshots
+real ones. `sitemap.xml` lists all three pages, with the share image, screenshots
 and icon as image entries on the home page; bump a page's `lastmod` when you
-change it. `privacy/` and `404.html` are `noindex` and stay out of it.
+change it. `privacy/`, `404.html` and archived terms are `noindex` and stay
+out of it.
 
 `og.png` is the share card: the web game's main menu in a phone frame next
 to the tagline; no script in either repo makes it. It must stay a 1200x630
@@ -112,6 +115,46 @@ for f in ../dancy-fingers/store/screenshots/?_*.png; do
   magick "$f" -strip -quality 85 "shots/${n//_/-}.webp"
 done
 ```
+
+## Terms and conditions
+
+`terms/index.html` (`https://dancy-fingers.com/terms/`) is the terms and
+conditions for the app: who publishes it, the licence to play, ads, Play
+Games, consumer rights, French law. Its links are root-absolute (`/privacy.html`,
+`/style.css`), unlike the other pages, because it sits one folder down.
+
+Each version is kept. `index.html` is the version in effect, with its date
+in `<time class="effective">` and a "Changes and past versions" table at the
+bottom; every earlier version stays in the same folder as
+`<YYYY-MM-DD>.html`, named by the date it took effect, `noindex`, without a
+canonical or `og:url`, and with an "old version" note under its date.
+`tools/terms.mjs` does the bookkeeping:
+
+```sh
+node tools/terms.mjs list                                       # current date and versions
+node tools/terms.mjs new dancy-fingers 2027-03-01 "What changed" # archive, then edit
+node tools/terms.mjs check                                      # before every deploy
+```
+
+Never edit a live version in place. To change the terms, run `new` with the
+date the new version takes effect and a one-line summary: it archives the
+current page as `terms/<old date>.html`, moves `index.html` to the new date,
+adds a row on top of its versions table and bumps the `lastmod` of `/terms/`
+in `sitemap.xml`. Then edit `terms/index.html` with the new wording and run
+`check`, which fails on any inconsistency (dates, table, archives, noindex,
+sitemap) and exits non-zero. Keep the markers it relies on (listed at the
+top of the script) when editing.
+
+The URL to give Google Play (Play Console, store listing and the trader
+declaration under the EU Digital Services Act) and any other store is
+`https://dancy-fingers.com/terms/`, which always shows the version in effect.
+
+Before going live: fill in `[[TRADER_NAME]]`, `[[TRADER_ADDRESS]]`,
+`[[TRADER_REGISTRATION]]` and `[[CONSUMER_MEDIATOR]]` in `terms/index.html`;
+`check` fails until they are gone. While no archived version exists yet, the
+effective date (the `<time class="effective">` and the first row of the
+table) may be moved by hand to the real date of first publication; after
+that, only through `new`.
 
 ## Soak test
 

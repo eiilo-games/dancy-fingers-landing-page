@@ -262,7 +262,7 @@ footer { padding: 1.5rem var(--gutter) 2.5rem; font-size: 0.95rem; color: var(--
 footer .inner { max-width: 70rem; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
 footer a { text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--accent); }
 
-/* ---- long-form pages (privacy) ---- */
+/* ---- long-form pages (privacy, terms) ---- */
 .doc-hero {
 	position: relative; overflow: hidden;
 	padding: clamp(2rem, 5vw, 3.5rem) var(--gutter) clamp(3rem, 7vw, 5rem);
@@ -326,6 +326,14 @@ footer a { text-decoration-thickness: 2px; text-underline-offset: 3px; text-deco
 .policy .never li { padding-left: 1.6rem; position: relative; }
 .policy .never li::before { content: "\2715"; position: absolute; left: 0; top: 0; font-weight: 800; color: var(--red); }
 .policy .top-link { margin-top: 3rem; font-size: 0.95rem; }
+/* an archived version of the terms: the note tools/terms.mjs puts under the date */
+.archived {
+	max-width: 60ch; margin: 1rem 0 0; padding: 0.75rem 1rem;
+	background: var(--panel); border: 1px solid var(--orange); border-left-width: 4px; border-radius: 12px;
+	color: var(--text); font-size: 0.95rem;
+}
+.archived strong { color: var(--orange); }
+.archived a { color: #fff; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--orange); }
 
 @media (min-width: 900px) {
 	.doc-body { grid-template-columns: 13rem minmax(0, var(--measure)); grid-template-areas: "summary summary" "toc policy"; justify-content: center; }
@@ -341,6 +349,7 @@ footer a { text-decoration-thickness: 2px; text-underline-offset: 3px; text-deco
 	body, html { background: #fff; color: #000; font-size: 11pt; }
 	.doc-hero { background: none; padding: 0; border: 0; }
 	.doc-hero h1, .doc-hero .lede, .policy, .summary, .summary h2, .policy h3 { color: #000; text-shadow: none; }
+	.archived, .archived strong, .archived a { color: #000; background: none; }
 	.doc-body { display: block; padding: 0; }
 	.summary { margin: 1rem 0 1.5rem; box-shadow: none; background: none; border-color: #999; }
 	.policy a::after { content: " (" attr(href) ")"; font-size: 0.85em; }
