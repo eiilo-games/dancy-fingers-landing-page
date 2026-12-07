@@ -9,7 +9,8 @@ Plain static files, no build step.
 
 ```
 index.html     landing page: hero with the live game, how it plays, music, about, CTA
-privacy.html   privacy policy (link this URL in Play Console and AdMob)
+privacy.html   privacy policy (link this URL in Play Console, App Store Connect and AdMob)
+privacy-YYYY-MM-DD.html  past versions of the policy, named by effective date (noindex, not in the sitemap)
 privacy/       index.html redirects /privacy/ to /privacy.html (noindex, not in the sitemap)
 terms/         terms and conditions: index.html is the version in effect (see below)
 404.html       not-found page (root-absolute links: GitHub Pages serves it at any path)
@@ -92,7 +93,7 @@ tags. The home page also has JSON-LD (`WebSite`, `Organization` and a
 `VideoGame` + `MobileApplication` for the app); no ratings until there are
 real ones. `sitemap.xml` lists all three pages, with the share image, screenshots
 and icon as image entries on the home page; bump a page's `lastmod` when you
-change it. `privacy/`, `404.html` and archived terms are `noindex` and stay
+change it. `privacy/`, `404.html`, archived policies and archived terms are `noindex` and stay
 out of it.
 
 `og.png` is the share card: the web game's main menu in a phone frame next
@@ -207,8 +208,8 @@ After it is live:
 
 - In Play Console set the developer website to `https://dancy-fingers.com` (AdMob
   only checks `https://dancy-fingers.com/app-ads.txt`, at the root) and the privacy
-  policy to `https://dancy-fingers.com/privacy.html`; use the same URL in AdMob and keep the Data
-  safety form in line with the policy.
+  policy to `https://dancy-fingers.com/privacy.html`; use the same URL in AdMob and in App Store Connect, and keep the Data
+  safety form and the App Store App Privacy answers in line with the policy.
 - The Google Play buttons point at
   `https://play.google.com/store/apps/details?id=com.eiilo.games.dancyfingers`, which 404s until
   the app is published.
